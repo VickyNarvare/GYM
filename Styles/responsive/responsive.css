@@ -1,0 +1,79 @@
+/* Media Queries for Responsiveness */
+@media (max-width: 1200px) {
+  nav {
+    padding: 0 2rem;
+  }
+  .hero_section {
+    width: 60%;
+    left: 5%;
+  }
+  .hero_section h1 {
+    font-size: 5rem;
+    line-height: 6rem;
+  }
+}
+
+@media (max-width: 1080px) {
+  nav .right_nav ul {
+    gap: 3rem;
+  }
+  nav .right_nav ul li a {
+    font-size: 1.8rem;
+  }
+  .hero_section {
+    width: 80%;
+    left: 10%;
+  }
+  .hero_section h1 {
+    font-size: 4rem;
+    line-height: 5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    height: auto;
+    padding: 1rem;
+  }
+  nav .right_nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .hero_section {
+    width: 90%;
+    left: 5%;
+    top: 70%;
+  }
+  .hero_section h1 {
+    font-size: 3rem;
+    line-height: 4rem;
+  }
+  .membership-btn {
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  nav .right_nav ul li a {
+    font-size: 1.5rem;
+  }
+  @media (max-width: 768px) {
+    .hero_section span::before {
+      content: none;
+      margin: 0;
+    }
+  }
+  .hero_section {
+    top: 60%;
+  }
+  .hero_section h1 {
+    font-size: 2.5rem;
+    line-height: 3rem;
+  }
+  .membership-btn {
+    width: 100%;
+    padding: 1rem;
+  }
+}
