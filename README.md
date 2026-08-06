@@ -37,11 +37,12 @@ Just open `index.html` in your browser.
 
 ```
 ├── index.html
-├── Script/
-│   └── script.js
-├── Styles/
-│   ├── style.css
-│   └── responsive/
-│       └── responsive.css
+├── assets/
+│   ├── css/
+│   │   ├── style.css
+│   │   └── responsive.css
+│   ├── js/
+│   │   └── main.js
+│   └── images/
 └── README.md
 ```
