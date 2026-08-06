@@ -55,9 +55,13 @@
     padding: 3rem;
     transition: right 0.4s ease;
     z-index: 1000;
+    overflow-y: auto;
   }
   nav .right_nav.active {
     right: 0;
+  }
+  body.menu-open {
+    overflow: hidden;
   }
   nav .right_nav ul {
     flex-direction: column;
@@ -70,6 +74,9 @@
   .hero_section {
     width: 70%;
     left: 5%;
+  }
+  header {
+    background-position: right center;
   }
   .hero_section h1 {
     font-size: 4.5rem;
@@ -95,9 +102,20 @@
   body {
     font-size: 55%;
   }
+  header {
+    height: 100svh;
+    background-position: right center;
+  }
   nav {
     padding: 0 2rem;
     height: 8rem;
+  }
+  section[id],
+  header[id] {
+    scroll-margin-top: 8rem;
+  }
+  .stats {
+    background-attachment: scroll;
   }
   .hero_section {
     width: 85%;
@@ -172,11 +190,24 @@
   body {
     font-size: 50%;
   }
+  nav {
+    padding: 0 1.5rem;
+  }
+  nav .right_nav {
+    width: 100%;
+  }
   .hero_section h1 {
     font-size: 3.5rem;
   }
   .section-title {
     font-size: 3.5rem;
+  }
+  .about,
+  .services,
+  .trainers,
+  .pricing,
+  .contact {
+    padding: 6rem 1.5rem;
   }
   .about-features {
     grid-template-columns: 1fr;
@@ -199,5 +230,66 @@
   .membership-btn {
     padding: 1.2rem 2.5rem;
     font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 400px) {
+  html,
+  body {
+    font-size: 45%;
+  }
+  .hero_section h1 {
+    font-size: 2.8rem;
+  }
+  .section-title {
+    font-size: 2.8rem;
+  }
+  .about-image img {
+    height: 300px;
+  }
+  .experience-badge {
+    right: 10px;
+    padding: 1.5rem;
+  }
+  .experience-badge .years {
+    font-size: 3.5rem;
+  }
+  .scroll-up {
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 3.5rem;
+    height: 3.5rem;
+    font-size: 1.4rem;
+  }
+}
+
+/* Touch devices: show trainer social icons without hover */
+@media (hover: none) {
+  .trainer-social {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Short landscape screens (phones held sideways) */
+@media (max-width: 900px) and (orientation: landscape) and (max-height: 500px) {
+  header {
+    background-position: right center;
+  }
+  .hero_section span {
+    font-size: 1.8rem;
+  }
+  .hero_section h1 {
+    font-size: 2.5rem;
+    margin-top: 1rem;
+  }
+  .hero-buttons {
+    margin-top: 1.5rem;
+  }
+  nav {
+    height: 7rem;
+  }
+  .scroll-down {
+    display: none;
   }
 }

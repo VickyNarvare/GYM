@@ -1,10 +1,16 @@
-// Scroll Up Button
+// Scroll Up Button & Fixed Nav Background
 const scrollUp = document.querySelector(".scroll-up");
+const navbar = document.querySelector("nav");
 window.addEventListener("scroll", () => {
     if (window.scrollY > 500) {
         scrollUp.classList.add("show-scroll");
     } else {
         scrollUp.classList.remove("show-scroll");
+    }
+    if (window.scrollY > 50) {
+        navbar.classList.add("scrolled");
+    } else {
+        navbar.classList.remove("scrolled");
     }
 });
 
@@ -16,13 +22,23 @@ const navLinks = document.querySelectorAll(".right_nav ul li a");
 hamburger.addEventListener("click", () => {
     hamburger.classList.toggle("active");
     rightNav.classList.toggle("active");
+    document.body.classList.toggle("menu-open");
 });
 
 navLinks.forEach(link => {
     link.addEventListener("click", () => {
         hamburger.classList.remove("active");
         rightNav.classList.remove("active");
+        document.body.classList.remove("menu-open");
     });
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 992) {
+        hamburger.classList.remove("active");
+        rightNav.classList.remove("active");
+        document.body.classList.remove("menu-open");
+    }
 });
 
 // Active Navigation on Scroll
