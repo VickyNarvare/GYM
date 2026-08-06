@@ -11,7 +11,7 @@
     width: 55%;
   }
   .hero_section h1 {
-    font-size: 5.5rem;
+    font-size: 6rem;
   }
   .about-container {
     gap: 5rem;
@@ -37,6 +37,12 @@
   .pricing-card.featured {
     transform: scale(1);
   }
+  .pricing-card.featured:hover {
+    transform: translateY(-12px);
+  }
+  .contact-form {
+    padding: 4rem 3rem;
+  }
 }
 
 @media (max-width: 992px) {
@@ -47,13 +53,15 @@
     position: fixed;
     top: 0;
     right: -100%;
-    width: 300px;
+    width: 320px;
     height: 100vh;
-    background: rgba(10, 10, 10, 0.85);
+    background: rgba(11, 11, 11, 0.95);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
+    border-left: 1px solid var(--border);
     flex-direction: column;
     justify-content: center;
+    gap: 5rem;
     padding: 3rem;
     transition: right 0.4s ease;
     z-index: 1000;
@@ -67,28 +75,46 @@
   }
   nav .right_nav ul {
     flex-direction: column;
-    gap: 2rem;
+    gap: 2.5rem;
     text-align: center;
   }
   nav .right_nav ul li a {
     font-size: 2rem;
   }
-  .hero_section {
-    width: 70%;
-    left: 5%;
+  nav .right_nav ul li a::after {
+    display: none;
+  }
+  nav .right_nav .membership-btn {
+    width: 100%;
   }
   header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 8rem;
     background-position: right center;
   }
+  .hero_section {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 70%;
+    margin-left: 5%;
+    padding: 3rem 0 6rem;
+  }
   .hero_section h1 {
-    font-size: 4.5rem;
+    font-size: 5rem;
   }
   .about-container {
     grid-template-columns: 1fr;
-    gap: 4rem;
+    gap: 7rem;
   }
   .about-image {
-    order: -1;
+    max-width: 560px;
+  }
+  .about-content {
+    max-width: 620px;
   }
   .experience-badge {
     right: 20px;
@@ -96,6 +122,9 @@
   }
   .contact-container {
     grid-template-columns: 1fr;
+  }
+  .contact-info {
+    max-width: 620px;
   }
 }
 
@@ -105,12 +134,17 @@
     font-size: 60%;
   }
   header {
-    height: 100svh;
+    height: auto;
+    min-height: 100svh;
     background-position: right center;
+    padding-top: 8rem;
   }
   nav {
     padding: 0 2rem;
     height: 8rem;
+  }
+  nav .logo img {
+    height: 4.5rem;
   }
   section[id],
   header[id] {
@@ -121,37 +155,41 @@
   }
   .hero_section {
     width: 85%;
-    left: 50%;
-    transform: translate(-50%, -50%);
+    margin: 0 auto;
+    padding: 3rem 0 10rem;
     text-align: center;
   }
-  .hero_section span {
+  .hero_section > span {
     margin-left: 0;
-    padding-left: 0;
   }
-  .hero_section span::before {
+  .hero_section > span::before {
     display: none;
   }
   .hero_section h1 {
-    font-size: 4rem;
+    font-size: 4.5rem;
   }
   .hero-buttons {
     flex-direction: column;
     align-items: stretch;
   }
   .hero_btn,
-  .hero-btn-secondary {
+  .btn-secondary {
     width: 100%;
   }
+  .hero-stats {
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 5rem;
+  }
   .section-title {
-    font-size: 4rem;
+    font-size: 4.2rem;
   }
   .about,
   .services,
   .trainers,
   .pricing,
   .contact {
-    padding: 6rem 2rem;
+    padding: 8rem 2rem;
   }
   .services-container {
     grid-template-columns: 1fr;
@@ -163,25 +201,43 @@
   }
   .pricing-container {
     grid-template-columns: 1fr;
-    max-width: 400px;
+    max-width: 420px;
     margin: 0 auto;
+  }
+  .pricing-card.featured {
+    transform: scale(1);
+  }
+  .pricing-card.featured:hover {
+    transform: translateY(-12px);
   }
   .stats-container {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
   }
   .stat-number {
-    font-size: 4rem;
+    font-size: 4.5rem;
   }
   .form-row {
     grid-template-columns: 1fr;
   }
+  .contact-form {
+    padding: 3.5rem 3rem;
+  }
   .footer-container {
     grid-template-columns: 1fr;
     text-align: center;
+    gap: 4rem;
   }
-  .footer-social {
+  .footer-section > p {
+    margin: 0 auto 2.5rem;
+  }
+  .footer-social,
+  .newsletter-form {
     justify-content: center;
+  }
+  .footer-section h3::after {
+    left: 50%;
+    transform: translateX(-50%);
   }
   .newsletter-form {
     flex-direction: column;
@@ -189,9 +245,9 @@
   .scroll-up {
     bottom: 2rem;
     right: 2rem;
-    width: 4rem;
-    height: 4rem;
-    font-size: 1.6rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 1.8rem;
   }
 }
 
@@ -205,28 +261,34 @@
   }
   nav .right_nav {
     width: 100%;
+    border-left: none;
   }
   .hero_section h1 {
-    font-size: 3.8rem;
+    font-size: 4.2rem;
+  }
+  .hero-stats {
+    flex-direction: column;
+    align-items: stretch;
   }
   .section-title {
-    font-size: 3.8rem;
+    font-size: 4rem;
   }
   .about,
   .services,
   .trainers,
   .pricing,
   .contact {
-    padding: 6rem 1.5rem;
+    padding: 7rem 1.5rem;
   }
   .about-features {
     grid-template-columns: 1fr;
   }
   .about-image img {
-    height: 350px;
+    height: 360px;
   }
   .experience-badge {
-    padding: 2rem;
+    padding: 2rem 2.4rem;
+    right: 10px;
   }
   .experience-badge .years {
     font-size: 4rem;
@@ -234,32 +296,39 @@
   .stats-container {
     grid-template-columns: 1fr;
   }
+  .stat-number {
+    font-size: 5rem;
+  }
   .contact-form {
-    padding: 2rem;
+    padding: 3rem 2.5rem;
   }
   .about-text,
   .service-card p,
   .pricing-features li,
   .contact-item p,
   .contact-info > p {
-    font-size: 1.7rem;
+    font-size: 1.5rem;
   }
   .feature span {
-    font-size: 1.7rem;
+    font-size: 1.5rem;
   }
   .stat-label {
-    font-size: 1.7rem;
-  }
-  .stat-number {
-    font-size: 4.5rem;
+    font-size: 1.5rem;
   }
   .footer-section > p,
   .footer-section ul li a {
-    font-size: 1.6rem;
+    font-size: 1.5rem;
   }
   .membership-btn {
     padding: 1.4rem 3rem;
-    font-size: 1.6rem;
+    font-size: 1.3rem;
+  }
+  .btn-secondary {
+    padding: 1.4rem 3rem;
+    font-size: 1.3rem;
+  }
+  .scroll-down {
+    display: none;
   }
 }
 
@@ -269,27 +338,26 @@
     font-size: 52%;
   }
   .hero_section h1 {
-    font-size: 3rem;
+    font-size: 3.6rem;
   }
   .section-title {
-    font-size: 3rem;
+    font-size: 3.4rem;
   }
   .about-image img {
     height: 300px;
   }
   .experience-badge {
-    right: 10px;
-    padding: 1.5rem;
+    padding: 1.6rem 2rem;
   }
   .experience-badge .years {
-    font-size: 3.5rem;
+    font-size: 3.4rem;
   }
   .scroll-up {
     bottom: 1.5rem;
     right: 1.5rem;
-    width: 3.5rem;
-    height: 3.5rem;
-    font-size: 1.4rem;
+    width: 4rem;
+    height: 4rem;
+    font-size: 1.6rem;
   }
 }
 
@@ -297,7 +365,11 @@
 @media (hover: none) {
   .trainer-social {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate(-50%, 0);
+  }
+  .service-card::before,
+  .trainer-image::after {
+    opacity: 1;
   }
 }
 
@@ -306,15 +378,25 @@
   header {
     background-position: right center;
   }
-  .hero_section span {
-    font-size: 1.8rem;
+  .hero_section > span {
+    font-size: 1.3rem;
   }
   .hero_section h1 {
-    font-size: 2.5rem;
+    font-size: 3rem;
     margin-top: 1rem;
   }
   .hero-buttons {
-    margin-top: 1.5rem;
+    margin-top: 2rem;
+  }
+  .hero-stats {
+    margin-top: 3rem;
+    gap: 1rem;
+  }
+  .hero-stat {
+    padding: 1.2rem 1.8rem;
+  }
+  .hero-stat-info .hero-stat-number {
+    font-size: 2.8rem;
   }
   nav {
     height: 7rem;

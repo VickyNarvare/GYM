@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Gym Website</title>
+    <title>FitnessClub - Premium Gym & Fitness</title>
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
@@ -16,7 +16,7 @@
   </head>
 
   <body>
-    <a href="#home" class="scroll-up">
+    <a href="#home" class="scroll-up" aria-label="Scroll to top">
       <i class="fa-solid fa-turn-up"></i>
     </a>
 
@@ -26,10 +26,10 @@
         <div class="logo left_nav">
           <img
             src="https://preview.colorlib.com/theme/fitnessclub/assets/img/logo/logo.png.webp"
-            alt="Gym Logo"
+            alt="FitnessClub Logo"
           />
         </div>
-        <div class="hamburger">
+        <div class="hamburger" aria-label="Open menu">
           <span></span>
           <span></span>
           <span></span>
@@ -46,18 +46,44 @@
           <button class="membership-btn right_nav__btn">Become a Member</button>
         </div>
       </nav>
+
       <section class="hero_section">
         <span>with patrick potter</span>
         <h1 class="hero_text">
-          Build Perfect body Shape for good and Healthy life.
+          Build <span class="highlight">Perfect</span> Body Shape For A Good And
+          <span class="highlight">Healthy</span> Life
         </h1>
         <div class="hero-buttons">
           <button class="membership-btn hero_btn">Become a Member</button>
-          <a href="#about" class="hero-btn-secondary">
+          <a href="#about" class="btn-secondary">
             Learn More <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <i class="fa-solid fa-users"></i>
+            <div class="hero-stat-info">
+              <span class="hero-stat-number" data-target="5000">0</span>
+              <p>Happy Members</p>
+            </div>
+          </div>
+          <div class="hero-stat">
+            <i class="fa-solid fa-user-tie"></i>
+            <div class="hero-stat-info">
+              <span class="hero-stat-number" data-target="50">0</span>
+              <p>Expert Trainers</p>
+            </div>
+          </div>
+          <div class="hero-stat">
+            <i class="fa-solid fa-calendar-check"></i>
+            <div class="hero-stat-info">
+              <span class="hero-stat-number" data-target="15">0</span>
+              <p>Years Experience</p>
+            </div>
+          </div>
+        </div>
       </section>
+
       <a href="#about" class="scroll-down" aria-label="Scroll Down">
         <span>Scroll Down</span>
         <i class="fa-solid fa-chevron-down"></i>
@@ -68,7 +94,7 @@
       <!-- About Section -->
       <section class="about" id="about">
         <div class="about-container">
-          <div class="about-image">
+          <div class="about-image" data-reveal>
             <img
               src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=600"
               alt="Gym Interior"
@@ -78,10 +104,10 @@
               <span class="text">Years Experience</span>
             </div>
           </div>
-          <div class="about-content">
+          <div class="about-content" data-reveal data-reveal-delay="0.1s">
             <span class="section-subtitle">About Us</span>
             <h2 class="section-title">
-              We Are Always Provide Best Fitness Service For You
+              We Always Provide <span class="highlight">Best Fitness Service</span> For You
             </h2>
             <p class="about-text">
               Welcome to FitnessClub, where we transform lives through fitness.
@@ -114,12 +140,12 @@
 
       <!-- Services Section -->
       <section class="services" id="services">
-        <div class="services-header">
+        <div class="services-header centered-header" data-reveal>
           <span class="section-subtitle">Our Services</span>
-          <h2 class="section-title">Push Your Limits Forward</h2>
+          <h2 class="section-title">Push Your <span class="highlight">Limits</span> Forward</h2>
         </div>
         <div class="services-container">
-          <div class="service-card">
+          <div class="service-card" data-reveal>
             <div class="service-icon">
               <i class="fa-solid fa-dumbbell"></i>
             </div>
@@ -129,7 +155,7 @@
               programs designed for all levels.
             </p>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-reveal data-reveal-delay="0.1s">
             <div class="service-icon">
               <i class="fa-solid fa-person-running"></i>
             </div>
@@ -139,7 +165,7 @@
               training and endurance workouts.
             </p>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-reveal data-reveal-delay="0.2s">
             <div class="service-icon">
               <i class="fa-solid fa-spa"></i>
             </div>
@@ -149,7 +175,7 @@
               for mind and body wellness.
             </p>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-reveal>
             <div class="service-icon">
               <i class="fa-solid fa-hand-fist"></i>
             </div>
@@ -159,7 +185,7 @@
               professional trainers.
             </p>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-reveal data-reveal-delay="0.1s">
             <div class="service-icon">
               <i class="fa-solid fa-apple-whole"></i>
             </div>
@@ -169,7 +195,7 @@
               complement your workout routine.
             </p>
           </div>
-          <div class="service-card">
+          <div class="service-card" data-reveal data-reveal-delay="0.2s">
             <div class="service-icon">
               <i class="fa-solid fa-bicycle"></i>
             </div>
@@ -184,21 +210,23 @@
 
       <!-- Trainers Section -->
       <section class="trainers" id="trainers">
-        <div class="trainers-header">
+        <div class="trainers-header centered-header" data-reveal>
           <span class="section-subtitle">Expert Trainers</span>
-          <h2 class="section-title">Meet Our Professional Team</h2>
+          <h2 class="section-title">
+            Meet Our <span class="highlight">Professional</span> Team
+          </h2>
         </div>
         <div class="trainers-container">
-          <div class="trainer-card">
+          <div class="trainer-card" data-reveal>
             <div class="trainer-image">
               <img
                 src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=400"
                 alt="Trainer"
               />
               <div class="trainer-social">
-                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
               </div>
             </div>
             <div class="trainer-info">
@@ -206,16 +234,16 @@
               <span>Fitness Coach</span>
             </div>
           </div>
-          <div class="trainer-card">
+          <div class="trainer-card" data-reveal data-reveal-delay="0.1s">
             <div class="trainer-image">
               <img
                 src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400"
                 alt="Trainer"
               />
               <div class="trainer-social">
-                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
               </div>
             </div>
             <div class="trainer-info">
@@ -223,16 +251,16 @@
               <span>Yoga Instructor</span>
             </div>
           </div>
-          <div class="trainer-card">
+          <div class="trainer-card" data-reveal data-reveal-delay="0.2s">
             <div class="trainer-image">
               <img
                 src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400"
                 alt="Trainer"
               />
               <div class="trainer-social">
-                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
               </div>
             </div>
             <div class="trainer-info">
@@ -240,16 +268,16 @@
               <span>Boxing Trainer</span>
             </div>
           </div>
-          <div class="trainer-card">
+          <div class="trainer-card" data-reveal data-reveal-delay="0.3s">
             <div class="trainer-image">
               <img
                 src="https://images.unsplash.com/photo-1594381898411-846e7d193883?w=400"
                 alt="Trainer"
               />
               <div class="trainer-social">
-                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                <a href="#"><i class="fa-brands fa-twitter"></i></a>
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
               </div>
             </div>
             <div class="trainer-info">
@@ -262,12 +290,14 @@
 
       <!-- Pricing Section -->
       <section class="pricing" id="pricing">
-        <div class="pricing-header">
+        <div class="pricing-header centered-header" data-reveal>
           <span class="section-subtitle">Pricing Plans</span>
-          <h2 class="section-title">Choose Your Perfect Plan</h2>
+          <h2 class="section-title">
+            Choose Your <span class="highlight">Perfect</span> Plan
+          </h2>
         </div>
         <div class="pricing-container">
-          <div class="pricing-card">
+          <div class="pricing-card" data-reveal>
             <div class="pricing-type">Basic</div>
             <div class="pricing-price">
               <span class="currency">$</span>
@@ -283,7 +313,7 @@
             </ul>
             <button class="membership-btn pricing-btn">Get Started</button>
           </div>
-          <div class="pricing-card featured">
+          <div class="pricing-card featured" data-reveal data-reveal-delay="0.1s">
             <div class="popular-badge">Most Popular</div>
             <div class="pricing-type">Standard</div>
             <div class="pricing-price">
@@ -300,7 +330,7 @@
             </ul>
             <button class="membership-btn pricing-btn">Get Started</button>
           </div>
-          <div class="pricing-card">
+          <div class="pricing-card" data-reveal data-reveal-delay="0.2s">
             <div class="pricing-type">Premium</div>
             <div class="pricing-price">
               <span class="currency">$</span>
@@ -320,8 +350,8 @@
       </section>
 
       <!-- Stats Section -->
-      <section class="stats">
-        <div class="stats-container">
+      <section class="stats" id="stats">
+        <div class="stats-container" data-reveal>
           <div class="stat-item">
             <i class="fa-solid fa-users"></i>
             <span class="stat-number" data-target="5000">0</span>
@@ -348,7 +378,7 @@
       <!-- Contact Section -->
       <section class="contact" id="contact">
         <div class="contact-container">
-          <div class="contact-info">
+          <div class="contact-info" data-reveal>
             <span class="section-subtitle">Get In Touch</span>
             <h2 class="section-title">Contact Us</h2>
             <p>
@@ -401,7 +431,7 @@
               ></a>
             </div>
           </div>
-          <div class="contact-form">
+          <div class="contact-form" data-reveal data-reveal-delay="0.15s">
             <h3 class="form-title">Send Us a Message</h3>
             <form>
               <div class="form-row">
@@ -437,7 +467,7 @@
       <!-- Footer -->
       <footer>
         <div class="footer-container">
-          <div class="footer-section">
+          <div class="footer-section" data-reveal>
             <img
               src="https://preview.colorlib.com/theme/fitnessclub/assets/img/logo/logo.png.webp"
               alt="Logo"
@@ -448,13 +478,13 @@
               and expert trainers.
             </p>
             <div class="footer-social">
-              <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-              <a href="#"><i class="fa-brands fa-twitter"></i></a>
-              <a href="#"><i class="fa-brands fa-instagram"></i></a>
-              <a href="#"><i class="fa-brands fa-youtube"></i></a>
+              <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+              <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+              <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
             </div>
           </div>
-          <div class="footer-section">
+          <div class="footer-section" data-reveal data-reveal-delay="0.1s">
             <h3>Quick Links</h3>
             <ul>
               <li><a href="#home">Home</a></li>
@@ -464,22 +494,22 @@
               <li><a href="#pricing">Pricing</a></li>
             </ul>
           </div>
-          <div class="footer-section">
+          <div class="footer-section" data-reveal data-reveal-delay="0.2s">
             <h3>Our Services</h3>
             <ul>
-              <li><a href="#">Body Building</a></li>
-              <li><a href="#">Cardio Training</a></li>
-              <li><a href="#">Yoga Classes</a></li>
-              <li><a href="#">Boxing</a></li>
-              <li><a href="#">Nutrition Plan</a></li>
+              <li><a href="#services">Body Building</a></li>
+              <li><a href="#services">Cardio Training</a></li>
+              <li><a href="#services">Yoga Classes</a></li>
+              <li><a href="#services">Boxing</a></li>
+              <li><a href="#services">Nutrition Plan</a></li>
             </ul>
           </div>
-          <div class="footer-section">
+          <div class="footer-section" data-reveal data-reveal-delay="0.3s">
             <h3>Newsletter</h3>
             <p>Subscribe to get the latest news and offers.</p>
             <form class="newsletter-form">
               <input type="email" placeholder="Your Email" required />
-              <button type="submit">
+              <button type="submit" aria-label="Subscribe">
                 <i class="fa-solid fa-paper-plane"></i>
               </button>
             </form>

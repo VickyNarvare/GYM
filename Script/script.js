@@ -1,3 +1,5 @@
+document.documentElement.classList.add("js");
+
 // Scroll Up Button & Fixed Nav Background
 const scrollUp = document.querySelector(".scroll-up");
 const navbar = document.querySelector("nav");
@@ -62,31 +64,35 @@ window.addEventListener("scroll", () => {
     });
 });
 
-// Counter Animation for Stats
+// Counter Animation
+const animateCounter = (stat, target) => {
+    const duration = 2000;
+    const increment = target / (duration / 16);
+    let current = 0;
+
+    const updateCounter = () => {
+        current += increment;
+        if (current < target) {
+            stat.textContent = Math.ceil(current);
+            requestAnimationFrame(updateCounter);
+        } else {
+            stat.textContent = target + "+";
+        }
+    };
+    updateCounter();
+};
+
+// Stats Section Counter
 const statNumbers = document.querySelectorAll(".stat-number");
 let statsAnimated = false;
 
 const animateStats = () => {
     statNumbers.forEach(stat => {
         const target = parseInt(stat.getAttribute("data-target"));
-        const duration = 2000;
-        const increment = target / (duration / 16);
-        let current = 0;
-
-        const updateCounter = () => {
-            current += increment;
-            if (current < target) {
-                stat.textContent = Math.ceil(current);
-                requestAnimationFrame(updateCounter);
-            } else {
-                stat.textContent = target + "+";
-            }
-        };
-        updateCounter();
+        animateCounter(stat, target);
     });
 };
 
-// Intersection Observer for Stats Animation
 const statsSection = document.querySelector(".stats");
 if (statsSection) {
     const statsObserver = new IntersectionObserver((entries) => {
@@ -101,9 +107,55 @@ if (statsSection) {
     statsObserver.observe(statsSection);
 }
 
+// Hero Stats Counter (animate on load)
+const heroStatNumbers = document.querySelectorAll(".hero-stat-number");
+if (heroStatNumbers.length) {
+    heroStatNumbers.forEach(stat => {
+        const target = parseInt(stat.getAttribute("data-target"));
+        animateCounter(stat, target);
+    });
+}
+
+// Scroll Reveal
+const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("revealed");
+            revealObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+
+document.querySelectorAll("[data-reveal]").forEach(el => {
+    const delay = el.getAttribute("data-reveal-delay");
+    if (delay) {
+        el.style.transitionDelay = delay;
+    }
+    revealObserver.observe(el);
+});
+
+// Button Ripple Effect
+const rippleTargets = document.querySelectorAll(
+    ".membership-btn, .btn-secondary, .newsletter-form button, .scroll-up"
+);
+
+rippleTargets.forEach(btn => {
+    btn.addEventListener("click", function (e) {
+        const rect = this.getBoundingClientRect();
+        const size = Math.max(rect.width, rect.height);
+        const ripple = document.createElement("span");
+        ripple.className = "ripple";
+        ripple.style.width = ripple.style.height = size + "px";
+        ripple.style.left = e.clientX - rect.left - size / 2 + "px";
+        ripple.style.top = e.clientY - rect.top - size / 2 + "px";
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+    });
+});
+
 // Smooth Scroll for Navigation Links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener("click", function(e) {
+    anchor.addEventListener("click", function (e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute("href"));
         if (target) {
